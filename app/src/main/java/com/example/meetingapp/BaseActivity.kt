@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.meetingai.R
 import com.example.meetingai.data.ApiException
 import com.example.meetingai.data.Background
+import com.example.meetingai.data.MeetingDatabase
 import com.example.meetingai.data.Session
 
 /** Code commun : cycle de vie (visible dans Logcat, filtre « Cycle »), attente, erreurs. */
@@ -95,7 +96,7 @@ abstract class BaseActivity : AppCompatActivity() {
         Toast.makeText(this, resource, Toast.LENGTH_LONG).show()
     }
 
-    protected fun showError(error: Throwable) {
+    protected open fun showError(error: Throwable) {
         if (error is ApiException) {
             if (error.code == -1) return toast(R.string.error_connection)
             if (error.code == 401 && session.token != null) goToLogin()
@@ -108,6 +109,10 @@ abstract class BaseActivity : AppCompatActivity() {
     protected fun goToLogin() {
         session.token = null
         Background.reset()
+        // Un autre compte ne doit pas voir les réunions enregistrées
+        val database = MeetingDatabase(this)
+        database.clear()
+        database.close()
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

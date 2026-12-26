@@ -23,6 +23,7 @@
     <string name="logout">Déconnexion</string>
     <string name="search">Rechercher</string>
     <string name="empty">Aucune réunion.</string>
+    <string name="offline">Hors connexion : dernière liste enregistrée sur ce téléphone.</string>
     <string name="decisions">Décisions</string>
     <string name="tasks">Tâches</string>
     <string name="to_check">À vérifier</string>
