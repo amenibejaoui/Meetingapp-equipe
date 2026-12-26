@@ -23,6 +23,7 @@
     <string name="logout">Sign out</string>
     <string name="search">Search</string>
     <string name="empty">No meeting.</string>
+    <string name="offline">Offline: last list saved on this phone.</string>
     <string name="decisions">Decisions</string>
     <string name="tasks">Tasks</string>
     <string name="to_check">To check</string>
